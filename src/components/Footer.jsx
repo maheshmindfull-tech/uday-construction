@@ -45,7 +45,12 @@ export default function Footer() {
         <div className="grid gap-12 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-5">
-            <Link to="/" aria-label={`${company.name} home`} className="inline-block transition-opacity hover:opacity-90">
+            <Link
+              to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label={`${company.name} home`}
+              className="inline-block transition-opacity hover:opacity-90"
+            >
               <img src={company.logo} alt={company.name} className="h-16 w-auto object-contain md:h-20" />
             </Link>
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-body">{footer.blurb}</p>

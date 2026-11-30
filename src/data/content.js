@@ -236,8 +236,8 @@ export const footer = {
     {
       title: 'Office address',
       lines: [
-        'MQ27+6Q9, GPRA Quarters, Pradhikaran',
-        'Nigdi, Pimpri-Chinchwad, Maharashtra 411044',
+        'Uday Construction Company, Sant Tukaram Vyapar Sankul',
+        'Near Savali Hotel, Shop No. 22/23, Nigdi, Pune - 411044',
       ],
     },
   ],

@@ -20,7 +20,7 @@ export default function AboutPage() {
   return (
     <article className="w-full">
       {/* Hero Banner Section with Clear High-Res Architectural Background and 2-Line Typewriter */}
-      <section className="relative min-h-[460px] sm:min-h-[500px] w-full overflow-hidden bg-night py-20 pt-32 sm:py-24 sm:pt-36 md:min-h-[36.25rem] 4xl:min-h-[40rem] md:py-32 md:pt-44">
+      <section className="relative flex h-[100svh] min-h-[540px] w-full items-center overflow-hidden bg-night pt-20 sm:pt-24 md:h-screen">
         {/* Crystal Clear High-Definition Background Image */}
         <img
           src={aboutHeroBg}
@@ -32,7 +32,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-night/60 via-ember/20 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-night/35 via-transparent to-transparent" />
 
-        <div className="site-pad relative mx-auto flex max-w-site flex-col justify-center">
+        <div className="site-pad relative mx-auto flex w-full max-w-site flex-col justify-center">
           <div className="eyebrow text-gold">ABOUT US</div>
 
           <div className="mt-5 sm:mt-8 min-h-[85px] min-[390px]:min-h-[100px] sm:min-h-[130px] md:min-h-[165px] lg:min-h-[195px] flex items-center">

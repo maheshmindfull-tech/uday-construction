@@ -91,8 +91,8 @@ export default function ContactPage() {
       <section aria-label="Direct contact channels" className="site-pad relative -mt-10 sm:-mt-12 z-20 mx-auto max-w-site">
         <div className="grid gap-5 sm:gap-6 sm:grid-cols-2">
           {/* Card 1: Visit Us */}
-          <div className="group border border-line/80 bg-white p-5 sm:p-7 transition-colors duration-300 hover:bg-sand/60">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-body transition-colors duration-300 group-hover:bg-ink group-hover:text-white">
+          <div className="border border-line/80 bg-white p-5 sm:p-7">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-body">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
@@ -111,8 +111,8 @@ export default function ContactPage() {
           </div>
 
           {/* Card 2: Email Inquiries */}
-          <div className="group border border-line/80 bg-white p-5 sm:p-7 transition-colors duration-300 hover:bg-sand/60">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-body transition-colors duration-300 group-hover:bg-ink group-hover:text-white">
+          <div className="border border-line/80 bg-white p-5 sm:p-7">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-body">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -387,16 +387,16 @@ export default function ContactPage() {
                   Headquarters & Office
                 </span>
                 <h3 className="mt-4 font-display text-2xl sm:text-3xl font-medium text-ink">
-                  Uday Construction
+                  Uday Construction Company
                 </h3>
                 <p className="mt-3 sm:mt-4 text-sm sm:text-[15px] font-medium leading-relaxed text-ink">
-                  MQ27+6Q9, GPRA Quarters, Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra 411044
+                  Sant Tukaram Vyapar Sankul, Near Savali Hotel, Shop No. 22/23, Nigdi, Pune - 411044
                 </p>
 
                 <div className="mt-6 border-t border-line pt-5">
                   <dl className="grid grid-cols-1 min-[380px]:grid-cols-[95px_1fr] sm:grid-cols-[115px_1fr] gap-x-4 gap-y-2.5 min-[380px]:gap-y-3.5 text-xs text-body">
                     <dt className="font-bold text-ink">Location:</dt>
-                    <dd className="m-0 leading-relaxed">GPRA Quarters, Pradhikaran, Nigdi, Pimpri-Chinchwad.</dd>
+                    <dd className="m-0 leading-relaxed">Sant Tukaram Vyapar Sankul, Near Savali Hotel, Shop No. 22/23, Nigdi, Pune - 411044.</dd>
 
                     <dt className="font-bold text-ink mt-1 min-[380px]:mt-0">Office Hours:</dt>
                     <dd className="m-0 leading-relaxed">Monday to Saturday: 9:30 AM to 7:00 PM (Sunday by Appointment).</dd>
@@ -408,7 +408,7 @@ export default function ContactPage() {
 
                 <div className="mt-7 sm:mt-8 flex flex-wrap gap-4">
                   <a
-                    href="https://maps.google.com/?q=MQ27%2B6Q9%2C+GPRA+Quarters%2C+Pradhikaran%2C+Nigdi%2C+Pimpri-Chinchwad%2C+Maharashtra+411044"
+                    href="https://maps.google.com/?q=Uday+Construction+Company,+Sant+Tukaram+Vyapar+Sankul,+Near+Savali+Hotel,+Shop+No.+22/23,+Nigdi,+Pune+411044"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-orange-600 bg-orange-600 px-4 sm:px-5 py-2.5 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-white hover:border-orange-700 hover:bg-orange-700 transition-colors shadow-sm"
@@ -444,14 +444,27 @@ export default function ContactPage() {
             <div className="lg:col-span-7 h-[320px] sm:h-[380px] md:h-[27.5rem] 4xl:h-[31rem] overflow-hidden border border-line bg-night relative">
               <iframe
                 title="Office Location Map"
-                src="https://maps.google.com/maps?q=MQ27%2B6Q9%2C%20GPRA%20Quarters%2C%20Pradhikaran%2C%20Nigdi%2C%20Pimpri-Chinchwad%2C%20Maharashtra%20411044&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=Sant%20Tukaram%20Vyapar%20Sankul%2C%20Near%20Savali%20Hotel%2C%20Nigdi%2C%20Pune%20411044&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 className="w-full h-full border-0 filter contrast-[1.05] opacity-90 transition-opacity duration-500 hover:opacity-100"
                 loading="lazy"
               />
-              <div className="absolute top-3 left-3 sm:top-4 sm:left-4 max-w-[calc(100%-1.5rem)] sm:max-w-[calc(100%-2rem)] bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold text-ink flex items-center gap-2 shadow-none border border-line/60">
+              <div className="absolute top-3 left-3 sm:top-4 sm:left-4 max-w-[calc(100%-8.5rem)] sm:max-w-[calc(100%-10rem)] bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold text-ink flex items-center gap-2 shadow-none border border-line/60">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-sun animate-ping" />
-                <span className="truncate">MQ27+6Q9 &middot; Pradhikaran, Nigdi</span>
+                <span className="truncate">Sant Tukaram Vyapar Sankul &middot; Nigdi, Pune</span>
               </div>
+
+              <a
+                href="https://maps.google.com/?q=Uday+Construction+Company,+Sant+Tukaram+Vyapar+Sankul,+Near+Savali+Hotel,+Shop+No.+22/23,+Nigdi,+Pune+411044"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open office location in Google Maps"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-orange-600 bg-orange-600 px-3 sm:px-4 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-orange-700 hover:bg-orange-700"
+              >
+                <span>Open Map</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="shrink-0">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>

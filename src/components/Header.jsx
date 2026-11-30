@@ -35,6 +35,7 @@ export default function Header() {
         {/* Transparent, Proportional Logo */}
         <Link
           to="/"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label={`${company.name} home`}
           className="group flex shrink-0 items-center transition-opacity hover:opacity-90"
         >
