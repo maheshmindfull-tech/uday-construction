@@ -154,23 +154,15 @@
 }
 
 
-/* Custom luxury scrollbar for timeline viewport */
+/* Hide scrollbar for timeline viewport while keeping smooth scroll */
 .timeline-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(249 115 22 / 0.45) transparent;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .timeline-scroll::-webkit-scrollbar {
-  width: 5px;
-}
-.timeline-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.timeline-scroll::-webkit-scrollbar-thumb {
-  background: rgb(249 115 22 / 0.4);
-  border-radius: 9999px;
-}
-.timeline-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgb(249 115 22 / 0.8);
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Real object gravity drop from top navbar area with physical landing bounce */

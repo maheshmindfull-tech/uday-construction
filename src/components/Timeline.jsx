@@ -129,7 +129,7 @@ export default function Timeline() {
                   const isCurrent = selectedIndex === idx
                   return (
                     <img
-                      key={item.year}
+                      key={`${item.year}-${item.title}-${idx}`}
                       src={imgSrc}
                       alt={`${item.year} — ${item.title}`}
                       className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-500 ease-out ${
@@ -150,12 +150,12 @@ export default function Timeline() {
                 {/* Bottom Dark Translucent Active Milestone Pill */}
                 <div className="absolute inset-x-3 sm:inset-x-4 bottom-3.5 sm:bottom-5 4xl:bottom-6 z-10 flex justify-center">
                   <div className="inline-flex max-w-full min-w-0 items-center justify-center gap-1.5 sm:gap-2 4xl:gap-2.5 rounded-full bg-[#221F1B]/80 px-3 sm:px-5 3xl:px-6 4xl:px-7 py-2 sm:py-2.5 3xl:py-3 4xl:py-3.5 text-white backdrop-blur-md">
-                    {/* Warm Gold Map Pin Icon */}
+                    {/* Deep Crimson Map Pin Icon */}
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       aria-hidden="true"
-                      className="h-3.5 w-3.5 sm:h-[15px] sm:w-[15px] 3xl:h-[18px] 3xl:w-[18px] 4xl:h-5 4xl:w-5 shrink-0 text-[#E9A944]"
+                      className="h-3.5 w-3.5 sm:h-[15px] sm:w-[15px] 3xl:h-[18px] 3xl:w-[18px] 4xl:h-5 4xl:w-5 shrink-0 text-[#B91C1C]"
                     >
                       <path
                         d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
@@ -164,10 +164,9 @@ export default function Timeline() {
                       <circle cx="12" cy="9" r="2.6" fill="#221F1B" />
                     </svg>
                     <p className="min-w-0 truncate text-[11px] min-[380px]:text-[12px] sm:text-[13px] 3xl:text-[15px] 4xl:text-[17px] font-normal tracking-[0.01em] text-white/95">
-                      Active Milestone:{' '}
-                      <span className="font-medium text-white">{activeYearLabel}</span>
-                      <span className="mx-1.5 sm:mx-2 font-semibold text-[#E9A944]">|</span>
-                      <span>{activeMilestone.location}</span>
+                      <span className="font-medium text-white">{activeMilestone.title}</span>
+                      <span className="mx-1.5 sm:mx-2 font-semibold text-[#B91C1C]">|</span>
+                      <span>{activeYearLabel} • {activeMilestone.location}</span>
                     </p>
                   </div>
                 </div>
@@ -175,10 +174,11 @@ export default function Timeline() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Gold-Outlined Zig-Zag Year Circles + Side Labels / Sharp Small Info Box */}
+          {/* RIGHT COLUMN: Crimson-Outlined Zig-Zag Year Circles + Side Labels / Sharp Small Info Box (6 visible at once, scrollable for remaining) */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <div ref={zigzagRef} className="relative w-full py-1 space-y-2.5 sm:space-y-2 3xl:space-y-2.5 4xl:space-y-3">
-              {/* Crisp Diagonal Warm-Gold Zig-Zag Connector Lines */}
+            <div className="timeline-scroll max-h-[430px] sm:max-h-[492px] xl:max-h-[516px] 3xl:max-h-[596px] 4xl:max-h-[700px] overflow-y-auto overflow-x-hidden">
+              <div ref={zigzagRef} className="relative w-full py-1.5 space-y-2.5 sm:space-y-2 3xl:space-y-2.5 4xl:space-y-3">
+                {/* Crisp Diagonal Crimson Zig-Zag Connector Lines */}
               <svg
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 h-full w-full overflow-visible z-0"
@@ -187,7 +187,7 @@ export default function Timeline() {
                   <polyline
                     points={linePoints}
                     fill="none"
-                    stroke="#E5AD53"
+                    stroke="#B91C1C"
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -212,7 +212,7 @@ export default function Timeline() {
 
                 return (
                   <div
-                    key={item.year}
+                    key={`${item.year}-${item.title}-${idx}`}
                     className={`relative ${isOpen ? 'z-30' : 'z-10'}`}
                   >
                     {/* DESKTOP / TABLET / 2K / 4K SYMMETRIC ZIG-ZAG ROW (sm and up) */}
@@ -234,13 +234,13 @@ export default function Timeline() {
                               aria-hidden="true"
                               className="pointer-events-none absolute inset-x-1 -bottom-1.5 top-1.5 rounded-none bg-black/[0.10] blur-[7px]"
                             />
-                            <div className="relative rounded-none border-[1.5px] 4xl:border-[2px] border-[#E5AD53] bg-white p-3 xl:p-3.5 3xl:p-4 4xl:p-5 text-left">
-                              {/* Box Header: Square Gold Marker + Category Tag + Sharp Close Button */}
+                            <div className="relative rounded-none border-[1.5px] 4xl:border-[2px] border-[#B91C1C] bg-white p-3 xl:p-3.5 3xl:p-4 4xl:p-5 text-left">
+                              {/* Box Header: Square Crimson Marker + Category Tag + Sharp Close Button */}
                               <div className="flex items-start justify-between gap-2">
                                 <div className="flex items-center gap-1.5 4xl:gap-2 min-w-0">
-                                  <span className="h-2.5 w-2.5 4xl:h-3 4xl:w-3 shrink-0 rounded-none bg-[#E5AD53]" />
-                                  <span className="truncate font-sans text-[10px] xl:text-[11px] 3xl:text-[12px] 4xl:text-[13.5px] font-bold uppercase tracking-[0.05em] text-[#B7791F]">
-                                    {item.tag}
+                                  <span className="h-2.5 w-2.5 4xl:h-3 4xl:w-3 shrink-0 rounded-none bg-[#B91C1C]" />
+                                  <span className="truncate font-sans text-[10px] xl:text-[11px] 3xl:text-[12px] 4xl:text-[13.5px] font-bold uppercase tracking-[0.05em] text-[#B91C1C]">
+                                    {item.year} • Project #{item.srNo || idx + 1}
                                   </span>
                                 </div>
                                 <button
@@ -266,23 +266,37 @@ export default function Timeline() {
                                 {item.description}
                               </p>
 
-                              {/* Compact Box Footer: Location + Metric */}
+                              {/* Compact Box Footer: Location + Flats / Shops */}
                               <div className="mt-2.5 4xl:mt-3 flex flex-wrap items-center justify-between gap-1.5 border-t border-black/[0.08] pt-2 4xl:pt-2.5">
                                 <span className="inline-flex items-center gap-1 text-[10px] xl:text-[10.5px] 3xl:text-[12px] 4xl:text-[13.5px] font-medium text-[#1C1C1E]">
                                   <svg
                                     viewBox="0 0 24 24"
                                     fill="currentColor"
                                     aria-hidden="true"
-                                    className="h-2.5 w-2.5 4xl:h-3.5 4xl:w-3.5 shrink-0 text-[#DC9630]"
+                                    className="h-2.5 w-2.5 4xl:h-3.5 4xl:w-3.5 shrink-0 text-[#B91C1C]"
                                   >
                                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
                                   </svg>
                                   <span>{item.location}</span>
                                 </span>
 
-                                <span className="inline-flex items-center rounded-none border border-[#E5AD53]/50 bg-[#FDF6EA] px-1.5 4xl:px-2 py-0.5 text-[9.5px] xl:text-[10px] 3xl:text-[11px] 4xl:text-[12.5px] font-bold text-[#9A6212]">
-                                  {item.metric}
-                                </span>
+                                <div className="flex flex-wrap items-center gap-1">
+                                  {item.flats && (
+                                    <span className="inline-flex items-center rounded-none border border-[#B91C1C]/40 bg-[#FAF2F0] px-1.5 4xl:px-2 py-0.5 text-[9.5px] xl:text-[10px] 3xl:text-[11px] 4xl:text-[12.5px] font-bold text-[#991B1B]">
+                                      {item.flats}
+                                    </span>
+                                  )}
+                                  {item.shops && (
+                                    <span className="inline-flex items-center rounded-none border border-[#B91C1C]/40 bg-[#FAF2F0] px-1.5 4xl:px-2 py-0.5 text-[9.5px] xl:text-[10px] 3xl:text-[11px] 4xl:text-[12.5px] font-bold text-[#991B1B]">
+                                      {item.shops}
+                                    </span>
+                                  )}
+                                  {!item.flats && !item.shops && item.metric && (
+                                    <span className="inline-flex items-center rounded-none border border-[#B91C1C]/40 bg-[#FAF2F0] px-1.5 4xl:px-2 py-0.5 text-[9.5px] xl:text-[10px] 3xl:text-[11px] 4xl:text-[12.5px] font-bold text-[#991B1B]">
+                                      {item.metric}
+                                    </span>
+                                  )}
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -299,11 +313,11 @@ export default function Timeline() {
                               aria-expanded={isOpen}
                               className={`relative inline-flex xl:min-w-[198px] 3xl:min-w-[230px] 4xl:min-w-[275px] items-center gap-2 xl:gap-2.5 4xl:gap-3 rounded-full border bg-white px-3 xl:px-4 3xl:px-5 4xl:px-6 py-2 xl:py-2.5 3xl:py-3 4xl:py-3.5 text-left transition-all duration-200 hover:scale-[1.03] cursor-pointer ${
                                 isSelected
-                                  ? 'border-[#E5AD53]/65'
-                                  : 'border-black/[0.04] hover:border-[#E5AD53]/50'
+                                  ? 'border-[#B91C1C]/65'
+                                  : 'border-black/[0.04] hover:border-[#B91C1C]/50'
                               }`}
                             >
-                              <span className="h-2.5 w-2.5 xl:h-3 xl:w-3 3xl:h-3.5 3xl:w-3.5 4xl:h-4 4xl:w-4 shrink-0 rounded-full bg-gradient-to-br from-[#F6C875] to-[#E29B32]" />
+                              <span className="h-2.5 w-2.5 xl:h-3 xl:w-3 3xl:h-3.5 3xl:w-3.5 4xl:h-4 4xl:w-4 shrink-0 rounded-full bg-[#B91C1C]" />
                               <span className="whitespace-nowrap font-sans text-[12px] xl:text-[13.5px] 3xl:text-[15.5px] 4xl:text-[18px] font-medium text-[#18181B]">
                                 {item.tag}
                               </span>
@@ -312,7 +326,7 @@ export default function Timeline() {
                         )}
                       </div>
 
-                      {/* Gold-Outlined White Year Circle */}
+                      {/* Crimson-Outlined White Year Circle */}
                       <div
                         className={`relative ${
                           isEven
@@ -336,8 +350,8 @@ export default function Timeline() {
                           aria-label={`${item.year} — ${item.tag}. Click to view milestone details`}
                           className={`group relative flex h-[68px] w-[68px] xl:h-[76px] xl:w-[76px] 3xl:h-[88px] 3xl:w-[88px] 4xl:h-[104px] 4xl:w-[104px] items-center justify-center rounded-full border-[2px] 4xl:border-[2.5px] bg-white transition-transform duration-200 hover:scale-105 focus:outline-none cursor-pointer select-none ${
                             isSelected
-                              ? 'border-[#DC9630] bg-[#FFFDF9]'
-                              : 'border-[#E5AD53] hover:border-[#DC9630]'
+                              ? 'border-[#991B1B] bg-[#FFFBFB]'
+                              : 'border-[#B91C1C] hover:border-[#991B1B]'
                           }`}
                         >
                           {is2025 ? (
@@ -383,8 +397,8 @@ export default function Timeline() {
                             aria-expanded={isOpen}
                             className={`relative flex h-[58px] w-[58px] min-[360px]:h-[68px] min-[360px]:w-[68px] items-center justify-center rounded-full border-[2px] bg-white transition-transform duration-200 active:scale-95 cursor-pointer ${
                               isSelected
-                                ? 'border-[#DC9630] bg-[#FFFDF9]'
-                                : 'border-[#E5AD53]'
+                                ? 'border-[#991B1B] bg-[#FFFBFB]'
+                                : 'border-[#B91C1C]'
                             }`}
                           >
                             {is2025 ? (
@@ -411,12 +425,12 @@ export default function Timeline() {
                               aria-hidden="true"
                               className="pointer-events-none absolute inset-x-1 -bottom-1 top-1 rounded-none bg-black/[0.09] blur-[6px]"
                             />
-                            <div className="relative rounded-none border-[1.5px] border-[#E5AD53] bg-white p-2.5 min-[360px]:p-3 text-left">
+                            <div className="relative rounded-none border-[1.5px] border-[#B91C1C] bg-white p-2.5 min-[360px]:p-3 text-left">
                               <div className="flex items-start justify-between gap-1.5">
                                 <div className="flex items-center gap-1.5 min-w-0">
-                                  <span className="h-2 w-2 shrink-0 rounded-none bg-[#E5AD53]" />
-                                  <span className="truncate font-sans text-[9.5px] min-[360px]:text-[10px] font-bold uppercase tracking-[0.05em] text-[#B7791F]">
-                                    {item.tag}
+                                  <span className="h-2 w-2 shrink-0 rounded-none bg-[#B91C1C]" />
+                                  <span className="truncate font-sans text-[9.5px] min-[360px]:text-[10px] font-bold uppercase tracking-[0.05em] text-[#B91C1C]">
+                                    {item.year} • Project #{item.srNo || idx + 1}
                                   </span>
                                 </div>
                                 <button
@@ -441,9 +455,23 @@ export default function Timeline() {
                                 <span className="text-[9.5px] min-[360px]:text-[10px] font-medium text-[#1C1C1E]">
                                   {item.location}
                                 </span>
-                                <span className="rounded-none border border-[#E5AD53]/50 bg-[#FDF6EA] px-1.5 py-0.5 text-[9px] min-[360px]:text-[9.5px] font-bold text-[#9A6212]">
-                                  {item.metric}
-                                </span>
+                                <div className="flex flex-wrap items-center gap-1">
+                                  {item.flats && (
+                                    <span className="rounded-none border border-[#B91C1C]/40 bg-[#FAF2F0] px-1.5 py-0.5 text-[9px] min-[360px]:text-[9.5px] font-bold text-[#991B1B]">
+                                      {item.flats}
+                                    </span>
+                                  )}
+                                  {item.shops && (
+                                    <span className="rounded-none border border-[#B91C1C]/40 bg-[#FAF2F0] px-1.5 py-0.5 text-[9px] min-[360px]:text-[9.5px] font-bold text-[#991B1B]">
+                                      {item.shops}
+                                    </span>
+                                  )}
+                                  {!item.flats && !item.shops && item.metric && (
+                                    <span className="rounded-none border border-[#B91C1C]/40 bg-[#FAF2F0] px-1.5 py-0.5 text-[9px] min-[360px]:text-[9.5px] font-bold text-[#991B1B]">
+                                      {item.metric}
+                                    </span>
+                                  )}
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -459,7 +487,7 @@ export default function Timeline() {
                               aria-expanded={isOpen}
                               className="relative inline-flex max-w-full items-center gap-1.5 min-[360px]:gap-2 rounded-full border border-black/[0.04] bg-white px-2.5 min-[360px]:px-3.5 py-1.5 min-[360px]:py-2 text-left cursor-pointer"
                             >
-                              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-br from-[#F6C875] to-[#E29B32]" />
+                              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#B91C1C]" />
                               <span className="truncate font-sans text-[11px] min-[360px]:text-[12px] font-medium text-[#18181B]">
                                 {item.tag}
                               </span>
@@ -471,6 +499,7 @@ export default function Timeline() {
                   </div>
                 )
               })}
+              </div>
             </div>
           </div>
         </div>
