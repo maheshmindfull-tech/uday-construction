@@ -8,12 +8,14 @@ export function useContact() {
   return useContext(ContactContext)
 }
 
-const projectList = projectsPage.items.map((p) => ({
-  name: p.name,
-  location: p.location,
-  typology: p.typology,
-  image: p.image,
-}))
+const projectList = projectsPage.items
+  .filter((p) => p.status === 'Ongoing' || p.status === 'Coming Soon')
+  .map((p) => ({
+    name: p.name,
+    location: p.location,
+    typology: p.typology,
+    image: p.image,
+  }))
 
 function ContactModal({ project = '', onClose }) {
   const safeProject = typeof project === 'string' ? project : ''

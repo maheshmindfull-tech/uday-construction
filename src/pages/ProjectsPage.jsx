@@ -92,19 +92,21 @@ function ProjectCard({ project, number }) {
         <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-body">{project.typology}</p>
         <p className="mt-3.5 sm:mt-4 flex-1 text-sm sm:text-[15px] leading-[1.7] text-body">{project.text}</p>
 
-        <div className="mt-5 sm:mt-6 flex items-center justify-between border-t border-line pt-4 sm:pt-5">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-              openContact(project.name)
-            }}
-            className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-body transition-colors hover:text-black cursor-pointer"
-          >
-            {upcoming ? 'Register interest' : 'Enquire now'}
-          </button>
-        </div>
+        {project.status !== 'Completed' && (
+          <div className="mt-5 sm:mt-6 flex items-center justify-between border-t border-line pt-4 sm:pt-5">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                openContact(project.name)
+              }}
+              className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-body transition-colors hover:text-black cursor-pointer"
+            >
+              {upcoming ? 'Register interest' : 'Enquire now'}
+            </button>
+          </div>
+        )}
       </div>
     </article>
   )

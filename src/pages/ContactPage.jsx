@@ -53,7 +53,12 @@ export default function ContactPage() {
     }
   }
 
-  const projectNames = [...projectsPage.items.map((p) => p.name), 'General Inquiry (Any Project)']
+  const projectNames = [
+    ...projectsPage.items
+      .filter((p) => p.status === 'Ongoing' || p.status === 'Coming Soon')
+      .map((p) => p.name),
+    'General Inquiry (Any Project)',
+  ]
 
   return (
     <article className="w-full">

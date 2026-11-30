@@ -9,7 +9,9 @@ const inlineInputClass =
 
 const labelClass = 'block text-[11px] font-bold uppercase tracking-[0.16em] text-body'
 
-const projectOptions = projectsPage.items.map((p) => p.name)
+const projectOptions = projectsPage.items
+  .filter((p) => p.status === 'Ongoing' || p.status === 'Coming Soon')
+  .map((p) => p.name)
 
 async function submitEnquiry(data) {
   if (!contactForm?.endpoint) {
